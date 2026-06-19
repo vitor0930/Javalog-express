@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.InputMismatchException;
 // 2. CLASSE PRINCIPAL DO SISTEMA
     public class JavaLogExpressApp {
         public static void main(String[] args) {
@@ -15,40 +16,55 @@ import java.util.Scanner;
                 System.out.println("3. Listar Veículos da Frota e Custos de Frete Simulados");
                 System.out.println("0. Encerrar Sistema");
                 System.out.print("Escolha uma opção: ");
-                opcao = leitor.nextInt();
-                leitor.nextLine(); // Limpar buffer do Enter
+                try {
+                    opcao = leitor.nextInt();
+                    leitor.nextLine();
+                } catch (InputMismatchException e) {
+                    System.out.println("Erro: Digite um número inteiro válido!");
+                    leitor.nextLine();
+                    opcao = -1;
+                    continue;
+                }
 
                 switch (opcao) {
                     case 1:
-                        System.out.print("Digite a Placa da Van: ");
-                        String pVan = leitor.nextLine();
-                        System.out.print("Digite o Modelo: ");
-                        String mVan = leitor.nextLine();
-                        System.out.print("Capacidade de Carga (kg): ");
-                        double cVan = leitor.nextDouble();
+                        try {
+                            System.out.print("Digite a Placa da Van: ");
+                            String pVan = leitor.nextLine();
+                            System.out.print("Digite o Modelo: ");
+                            String mVan = leitor.nextLine();
+                            System.out.print("Capacidade de Carga (kg): ");
+                            double cVan = leitor.nextDouble();
+                            leitor.nextLine();
 
-                        // TODO: Instanciar a Van e adicionar na lista 'frota'
+                            frota.add(new Van(pVan,mVan,cVan));
 
-                        frota.add(new Van(pVan,mVan,cVan));
-
-                        System.out.println("Van cadastrada com sucesso!");
+                            System.out.println("Van cadastrada com sucesso!");
+                        } catch (InputMismatchException e) {
+                            System.out.println("Erro: Capacidade de carga deve ser um número decimal válido!");
+                            leitor.nextLine();
+                        }
                         break;
 
                     case 2:
-                        System.out.print("Digite a Placa do Caminhão: ");
-                        String pCam = leitor.nextLine();
-                        System.out.print("Digite o Modelo: ");
-                        String mCam = leitor.nextLine();
-                        System.out.print("Capacidade de Carga (kg): ");
-                        double cCam = leitor.nextDouble();
-                        System.out.print("Número de Eixos do Caminhão: ");
-                        int eixos = leitor.nextInt();
+                        try {
+                            System.out.print("Digite a Placa do Caminhão: ");
+                            String pCam = leitor.nextLine();
+                            System.out.print("Digite o Modelo: ");
+                            String mCam = leitor.nextLine();
+                            System.out.print("Capacidade de Carga (kg): ");
+                            double cCam = leitor.nextDouble();
+                            System.out.print("Número de Eixos do Caminhão: ");
+                            int eixos = leitor.nextInt();
+                            leitor.nextLine();
 
-                        // TODO: Instanciar o Caminhão e adicionar na lista 'frota'
+                            frota.add(new Caminhao(pCam,mCam,cCam,eixos));
 
-                        frota.add(new Caminhao(pCam,mCam,cCam,eixos));
-
-                        System.out.println("Caminhão cadastrado com sucesso!");
+                            System.out.println("Caminhão cadastrado com sucesso!");
+                        } catch (InputMismatchException e) {
+                            System.out.println("Erro: Capacidade de carga e número de eixos devem ser números válidos!");
+                            leitor.nextLine();
+                        }
                         break;
 
                     case 3:
@@ -56,7 +72,7 @@ import java.util.Scanner;
                         if (frota.isEmpty()) {
                             System.out.println("Nenhum veículo cadastrado na frota.");
                         } else {
-                            // TODO: Percorrer a frota exibindo os dados e o cálculo do frete polimórfico
+                            
                             for(Veiculo v:frota){
                                 System.out.println("Placa: "+v.getPlaca());
                                 System.out.println("Modelo: "+v.getModelo());
